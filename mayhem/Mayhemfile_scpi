@@ -1,0 +1,13 @@
+project: savantenvs/LibreVNA
+target: scpi
+
+cmds:
+  - cmd: /mayhem/mayhem/build/bin/fuzz_scpi
+    libfuzzer: true
+    timeout: 5
+    env:
+      QT_QPA_PLATFORM: offscreen
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/scpi/testsuite
