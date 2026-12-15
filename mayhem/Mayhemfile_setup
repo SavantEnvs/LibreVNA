@@ -1,0 +1,13 @@
+project: savantenvs/LibreVNA
+target: setup
+
+cmds:
+  - cmd: /mayhem/mayhem/build/bin/fuzz_setup
+    libfuzzer: true
+    timeout: 5
+    env:
+      QT_QPA_PLATFORM: offscreen
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/setup/testsuite
